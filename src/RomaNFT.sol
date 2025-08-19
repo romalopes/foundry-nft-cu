@@ -5,6 +5,9 @@ import "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Enume
 import "lib/openzeppelin-contracts/contracts/access/Ownable.sol";
 import "lib/openzeppelin-contracts/contracts/utils/Strings.sol";
 import "lib/openzeppelin-contracts/contracts/access/Ownable.sol";
+import "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
+
+
 
 // RomaNFT.sol
 // This contract implements a simple NFT (Non-Fungible Token) using OpenZeppelin's
@@ -25,7 +28,8 @@ contract RomaNFT is ERC721 {
 
     function mintNft(string memory _tokenURI) public {
         s_tokenURIs[s_tokenIdCounter] = _tokenURI; //"https://ipfs.io/ipfs/QmNf1UsmdGaMbpatQ6toXSkzDpizaGmC9zfunCyoz1enD5/penguin/1677.png";
-        _safeMint(msg.sender, s_tokenIdCounter++);
+        _safeMint(msg.sender, s_tokenIdCounter);
+        s_tokenIdCounter++;
     }
 
     function tokenURI(
